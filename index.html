@@ -34,7 +34,10 @@ a{color:inherit}
 .hide{display:none !important}
 /* ---------- 홈 헤더 ---------- */
 .hd{padding:20px 2px 4px}
+.hd .hdrow{display:flex; align-items:center; justify-content:space-between; gap:10px}
 .hd h1{font-family:var(--round); font-size:25px; line-height:1.2; margin:0; letter-spacing:-.01em; display:flex; align-items:center; gap:8px; font-weight:400}
+.hd .navlink{flex:0 0 auto; min-height:36px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-size:13px; color:var(--ink2); text-decoration:none; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; box-shadow:var(--shadow)}
+.hd .navlink:active{transform:scale(.97); background:var(--paper2)}
 .hd .sub{font-size:12.5px; color:var(--ink3); margin:5px 0 0}
 .hd .sub b{color:var(--ink2); font-weight:600}
 /* ---------- 검색 ---------- */
@@ -173,7 +176,10 @@ a{color:inherit}
   <!-- 홈 -->
   <section id="home" class="home">
     <header class="hd">
-      <h1>🎵 어린이 찬송</h1>
+      <div class="hdrow">
+        <h1>🎵 어린이 찬송</h1>
+        <a class="navlink" href="lessons/" aria-label="어린이 공과로 이동">📖 공과</a>
+      </div>
       <p class="sub">선지식 없이 부를 수 있는 어린이 찬송 <b id="totalN">370</b>곡 · 악보 · 가사 · 💃 율동 · 전체 링크</p>
     </header>
     <div class="searchbox">
@@ -5351,6 +5357,30 @@ function undoLast(){
   renderAll();
 }
 
+/* ── 해시 딥링크: #<song_id> 로 열면 그 곡 상세 바로 열기 · hashchange 처리 · 닫을 때 해시 비우기 ── */
+function idFromHash(){
+  try {
+    const h = String((window.location && window.location.hash) || '');
+    if (!h || h.charAt(0) !== '#') return '';
+    let s = h.slice(1);
+    try { s = decodeURIComponent(s); } catch (e) {}
+    return s;
+  } catch (e) { return ''; }
+}
+function clearHash(){
+  try {
+    if (window.location && window.location.hash && window.history && typeof window.history.replaceState === 'function'){
+      window.history.replaceState(null, '', (window.location.pathname || '/') + (window.location.search || ''));
+    }
+  } catch (e) {}
+}
+function applyHash(){
+  const id = idFromHash();
+  if (id && BY_ID[id]){ openDetail(id); return true; }
+  if (!id && curDetail){ closeDetail(); return true; }
+  return false;
+}
+
 /* ── 상세 ── */
 function openDetail(id){
   const s = BY_ID[id];
@@ -5370,6 +5400,7 @@ function openDetail(id){
   if (dTab && dTab.classList.contains('on')) mountDance(curDetail);
 }
 function closeDetail(){
+  clearHash();
   if (curDetail){ unmountDance(curDetail); curDetail.classList.remove('show'); }
   curDetail = null;
   curId = null;
@@ -5465,7 +5496,7 @@ function init(){
     if (!t || !t.closest) return;
     if (t.closest('a')) return; /* 외부 링크는 그대로 새 탭에서 열린다 */
     const back = t.closest('.backbtn');
-    if (back){ closeDetail(); return; }
+    if (back){ clearHash(); closeDetail(); return; }
     const favB = t.closest('[data-fav]');
     if (favB){
       const id = favB.getAttribute('data-fav');
@@ -5507,6 +5538,11 @@ function init(){
     if (q.focus) q.focus();
   });
   renderAll();
+  /* #<song_id> 딥링크로 열렸으면 즉시 그 곡 상세를 연다 */
+  applyHash();
+  if (window.addEventListener){
+    window.addEventListener('hashchange', function(){ applyHash(); });
+  }
 }
 init();
 })();

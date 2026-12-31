@@ -200,11 +200,11 @@ body.no-scroll{overflow:hidden}
 .hymn-row:active{transform:scale(.99); background:#F3EFE7}
 .hymn-row .htitle{flex:1 1 auto; min-width:0; font-family:var(--round); font-size:15px; line-height:1.35; color:var(--ink)}
 .hymn-row .hbd{flex:0 0 auto; display:flex; gap:4px; flex-wrap:nowrap}
-.hb{font-size:10.5px; line-height:1.5; border-radius:6px; padding:1px 6px; white-space:nowrap; font-family:var(--sans)}
-.hb.ko{background:#EAF1F7; color:#2F567A}
-.hb.en{background:#F3EEE4; color:#6B5C45}
-.hb.dance{background:#FBEAF0; color:#9C4A66}
-.hb.sheet{background:var(--paper2); color:var(--ink2)}
+.hbg{flex:0 0 auto; font-size:10.5px; line-height:1.5; border-radius:6px; padding:1px 6px; white-space:nowrap; font-family:var(--sans)}
+.hbg-ko{background:#EAF1F7; color:#2F567A}
+.hbg-en{background:#F3EEE4; color:#6B5C45}
+.hbg-dance{background:#FBEAF0; color:#9C4A66}
+.hbg-sheet{background:var(--paper2); color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -335,7 +335,7 @@ const DB = {"groups":[{"no":1,"name":"하나님은 … 이시다","full":"하나
     const h = hymnIds(l); const rows = [];
     const add = (id, lang) => {
       const s = HYMN_SONGS[id]; if (!s) return;
-      rows.push(`<a class="hymn-row" href="../#${esc(id)}" data-hymn="${esc(id)}"><span class="htitle">${esc(s.t)}</span><span class="hbd"><span class="hb ${lang}">${lang === 'ko' ? '한글' : '영문'}</span>${s.dance ? '<span class="hb dance">💃 율동</span>' : ''}<span class="hb sheet">🎼 악보</span></span></a>`);
+      rows.push(`<a class="hymn-row" href="../#${esc(id)}" data-hymn="${esc(id)}"><span class="htitle">${esc(s.t)}</span><span class="hbd"><span class="hbg hbg-${lang}">${lang === 'ko' ? '한글' : '영문'}</span>${s.dance ? '<span class="hbg hbg-dance">💃 율동</span>' : ''}<span class="hbg hbg-sheet">🎼 악보</span></span></a>`);
     };
     h.ko.forEach(id => add(id, 'ko'));
     h.en.forEach(id => add(id, 'en'));

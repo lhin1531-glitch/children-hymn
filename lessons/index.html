@@ -326,7 +326,7 @@ const DB = {"groups":[{"no":1,"name":"하나님은 … 이시다","full":"하나
   function isFav(code){ return LS.get('cl-fav-' + code) === '1'; }
   function getNote(code){ return LS.get('cl-note-' + code) || ''; }
 
-  /* ---------- 🎵 어울리는 찬송 (370곡 중 이 공과에 맞는 곡 · 누르면 ../#<song_id> 로 직결) ---------- */
+  /* ---------- 🎵 어울리는 찬송 (371곡 중 이 공과에 맞는 곡 · 누르면 ../#<song_id> 로 직결) ---------- */
   const HYMN_SONGS = DB.hymns || {};
   const HYMN_MAP = DB.hymnMap || {};
   function hymnIds(l){ const h = HYMN_MAP[l.code] || {}; return { ko: h.ko || [], en: h.en || [] }; }
